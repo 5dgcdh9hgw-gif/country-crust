@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Country Crust — A Bush Foods Education Initiative by Country Crust Pizza</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --earth:   #1C1410;
+    --ochre:   #C4622D;
+    --bone:    #EDE5D0;
+    --smoke:   #2E2318;
+    --bark:    #6B4226;
+    --leaf:    #3D5C34;
+    --gold:    #D4A853;
+    --ash:     #8B7D6B;
+    --cream:   #F7F2E8;
+    --white:   #FDFAF4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--earth);
+    color: var(--bone);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(28,20,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,98,45,0.2);
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ash);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated earth-ring background */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -15%;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,98,45,0.12);
+    animation: slowSpin 40s linear infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -10%; right: -5%;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,83,0.08);
+    animation: slowSpin 28s linear infinite reverse;
+  }
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--bone);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--ochre);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 20px;
+    margin-bottom: 40px;
+    max-width: 560px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-body {
+    max-width: 560px;
+    font-size: 1.05rem;
+    color: var(--ash);
+    line-height: 1.75;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 52px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .stat-block { border-left: 2px solid var(--ochre); padding-left: 16px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--bone);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-top: 4px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 60px;
+    margin: 20px 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: rgba(139,125,107,0.25); }
+  .divider-mark {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 60px; position: relative; }
+  section:nth-child(even) { background: var(--smoke); }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--bone);
+    margin-bottom: 28px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body {
+    font-size: 1rem;
+    color: var(--ash);
+    line-height: 1.8;
+    max-width: 680px;
+  }
+
+  /* ── PHILOSOPHY ── */
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+    border: 2px solid rgba(196,98,45,0.2);
+  }
+  .phil-card {
+    padding: 44px 40px;
+    background: var(--smoke);
+    position: relative;
+    overflow: hidden;
+  }
+  .phil-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -20px; right: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem;
+    font-weight: 900;
+    color: rgba(196,98,45,0.07);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .phil-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 14px;
+  }
+  .phil-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bone);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .phil-card p { font-size: 0.9rem; color: var(--ash); line-height: 1.7; }
+
+  /* ── PIZZA MENU ── */
+  .pizza-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    margin-top: 60px;
+  }
+  .pizza-card {
+    border: 1px solid rgba(139,125,107,0.2);
+    padding: 36px 32px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .pizza-card:hover {
+    border-color: var(--ochre);
+    transform: translateY(-3px);
+  }
+  .pizza-accent {
+    width: 40px; height: 3px;
+    margin-bottom: 24px;
+  }
+  .pizza-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--bone);
+    margin-bottom: 8px;
+  }
+  .pizza-tagline {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-bottom: 20px;
+  }
+  .pizza-desc {
+    font-size: 0.92rem;
+    color: var(--ash);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .pizza-teaches {
+    border-top: 1px solid rgba(139,125,107,0.2);
+    padding-top: 20px;
+  }
+  .teaches-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 8px;
+  }
+  .teaches-text {
+    font-size: 0.85rem;
+    color: var(--gold);
+    line-height: 1.5;
+  }
+
+  /* ── PROGRAM TIERS ── */
+  .tiers-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .tier-card {
+    padding: 44px 36px;
+    background: var(--earth);
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .tier-card.featured { background: var(--smoke); border-top-color: var(--ochre); }
+  .tier-card:hover { border-top-color: var(--gold); }
+  .tier-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 16px;
+  }
+  .tier-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--bone);
+    margin-bottom: 6px;
+  }
+  .tier-duration {
+    font-size: 0.8rem;
+    color: var(--ash);
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(139,125,107,0.2);
+  }
+  .tier-features { list-style: none; }
+  .tier-features li {
+    font-size: 0.88rem;
+    color: var(--ash);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(139,125,107,0.1);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .tier-features li::before {
+    content: '→';
+    color: var(--ochre);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tier-price {
+    margin-top: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .tier-price span { font-size: 0.8rem; color: var(--ash); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+
+  /* ── INGREDIENTS ── */
+  .ingredients-intro {
+    max-width: 680px;
+    margin-bottom: 60px;
+  }
+  .ingredient-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .ingredient-card {
+    padding: 28px 24px;
+    border: 1px solid rgba(139,125,107,0.15);
+    transition: border-color 0.25s;
+  }
+  .ingredient-card:hover { border-color: rgba(196,98,45,0.4); }
+  .ingredient-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .ingredient-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--bone);
+    margin-bottom: 4px;
+  }
+  .ingredient-latin {
+    font-size: 0.72rem;
+    font-style: italic;
+    color: var(--ochre);
+    margin-bottom: 12px;
+    font-family: 'DM Mono', monospace;
+  }
+  .ingredient-desc {
+    font-size: 0.82rem;
+    color: var(--ash);
+    line-height: 1.6;
+  }
+  .ingredient-country {
+    margin-top: 12px;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── GRANTS ── */
+  .grants-intro { max-width: 680px; margin-bottom: 60px; }
+  .grants-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .grant-card {
+    padding: 36px 32px;
+    border-left: 3px solid var(--ochre);
+    background: rgba(196,98,45,0.04);
+    transition: background 0.25s;
+  }
+  .grant-card:hover { background: rgba(196,98,45,0.08); }
+  .grant-tier {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-bottom: 8px;
+  }
+  .grant-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--bone);
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .grant-body {
+    font-size: 0.86rem;
+    color: var(--ash);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  .grant-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .grant-tag {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border: 1px solid rgba(212,168,83,0.3);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── PARTNERSHIP MODEL ── */
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .partner-block {
+    padding: 36px 28px;
+    background: var(--earth);
+    text-align: center;
+  }
+  .partner-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .partner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--bone);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .partner-body {
+    font-size: 0.8rem;
+    color: var(--ash);
+    line-height: 1.6;
+  }
+
+  /* ── REVENUE TABLE ── */
+  .revenue-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 48px;
+    font-size: 0.9rem;
+  }
+  .revenue-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(196,98,45,0.3);
+  }
+  .revenue-table td {
+    padding: 16px 20px;
+    color: var(--ash);
+    border-bottom: 1px solid rgba(139,125,107,0.12);
+    line-height: 1.4;
+  }
+  .revenue-table tr:hover td { background: rgba(196,98,45,0.04); color: var(--bone); }
+  .revenue-table td.highlight { color: var(--gold); font-weight: 600; }
+
+  /* ── ROADMAP ── */
+  .roadmap {
+    margin-top: 60px;
+    position: relative;
+    padding-left: 40px;
+  }
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 12px; bottom: 0;
+    width: 1px;
+    background: rgba(196,98,45,0.3);
+  }
+  .roadmap-item {
+    position: relative;
+    margin-bottom: 52px;
+  }
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: -44px; top: 10px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--ochre);
+    border: 2px solid var(--earth);
+    outline: 1px solid var(--ochre);
+  }
+  .roadmap-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 8px;
+  }
+  .roadmap-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--bone);
+    margin-bottom: 10px;
+  }
+  .roadmap-body {
+    font-size: 0.88rem;
+    color: var(--ash);
+    line-height: 1.7;
+    max-width: 620px;
+  }
+  .roadmap-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .action-chip {
+    font-size: 0.7rem;
+    padding: 5px 12px;
+    background: rgba(196,98,45,0.1);
+    border: 1px solid rgba(196,98,45,0.2);
+    color: var(--bone);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center;
+    padding: 120px 60px;
+    background: var(--smoke);
+    position: relative;
+    overflow: hidden;
+  }
+  .closing::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,98,45,0.08);
+  }
+  .closing-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--bone);
+    max-width: 760px;
+    margin: 0 auto 32px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+  }
+  .closing-quote em { color: var(--ochre); }
+  .closing-attr {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-row {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-block { text-align: center; }
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 6px;
+  }
+  .contact-value {
+    font-size: 0.95rem;
+    color: var(--bone);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid rgba(139,125,107,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--ash);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 28px; }
+    .hero { padding: 120px 28px 60px; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .philosophy-grid,
+    .pizza-grid,
+    .tiers-row,
+    .grants-col,
+    .partners-grid { grid-template-columns: 1fr; }
+    .ingredient-grid { grid-template-columns: 1fr 1fr; }
+    .divider { padding: 0 28px; }
+    .contact-row { flex-direction: column; gap: 32px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .ingredient-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Country Crust</span>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#menu">The Menu</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#grants">Grants</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">A Bush Foods Education Initiative &nbsp;·&nbsp; Sydney, Australia</p>
+  <h1 class="hero-title">Country<br><em>Crust</em></h1>
+  <p class="hero-subtitle">60,000 years of knowledge. One perfect pizza.</p>
+  <p class="hero-body">
+    We bring Michelin-starred technique and Australia's extraordinary indigenous ingredients into school classrooms — using the world's most beloved food as a portal to First Nations culture, ecology, and history. Bush tomato. Warrigal greens. Wattleseed. Lemon myrtle. On a pizza. For kids who'll never forget it.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-block">
+      <div class="stat-num">60K</div>
+      <div class="stat-label">Years of food knowledge</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Signature bush food pizzas</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">3</div>
+      <div class="stat-label">School program tiers</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">$0</div>
+      <div class="stat-label">Cost per student (grant-funded)</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Philosophy</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <p class="section-eyebrow">Why This Exists</p>
+  <h2 class="section-title">The most radical thing<br>we can put on a pizza is <em>truth</em></h2>
+  <p class="section-body">
+    Bush tomato isn't a novelty topping. It's a fruit that has fed desert peoples for tens of thousands of years. Warrigal greens predate Italian spinach on this continent by an era we can barely imagine. Country Crust is built on a simple, profound belief: the juxtaposition of ancient indigenous ingredients on the world's most democratic food creates a moment of genuine curiosity — and curiosity is where education begins.
+  </p>
+
+  <div class="philosophy-grid">
+    <div class="phil-card" data-num="1">
+      <div class="phil-card-label">The Juxtaposition</div>
+      <div class="phil-card-title">Pizza as a Trojan Horse for Culture</div>
+      <p>Children who might resist a history lesson about Aboriginal food systems will lean in when the bush tomato is in front of them on a pizza they made themselves. The familiarity of pizza lowers the barrier. The ingredients do the teaching.</p>
+    </div>
+    <div class="phil-card" data-num="2">
+      <div class="phil-card-label">The Provenance</div>
+      <div class="phil-card-title">Every Ingredient Carries a Country</div>
+      <p>We don't just cook with these ingredients — we map them. Every topping connects to a specific Country, a people, a name in language. The pizza becomes a geography lesson, a history lesson, and a science lesson simultaneously.</p>
+    </div>
+    <div class="phil-card" data-num="3">
+      <div class="phil-card-label">The Chef</div>
+      <div class="phil-card-title">35 Years of Craft in Service of Story</div>
+      <p>A Michelin-starred executive chef rolling dough in a classroom is already theatre. When that chef can speak to the sophistication, the depth, and the complexity of these ingredients with genuine reverence — it changes how a child sees their own country.</p>
+    </div>
+    <div class="phil-card" data-num="4">
+      <div class="phil-card-label">The Legacy</div>
+      <div class="phil-card-title">Reconciliation Through Shared Meals</div>
+      <p>Food is the oldest form of diplomacy. Sharing a meal made from Country with children from every background — migrant, Indigenous, settler — is not just education. It is a small act of reconciliation, repeated at scale, one classroom at a time.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">The Ingredients</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- INGREDIENTS -->
+<section id="ingredients" style="background: var(--smoke);">
+  <p class="section-eyebrow">The Pantry</p>
+  <h2 class="section-title">Australia's oldest <em>larder</em></h2>
+  <div class="ingredients-intro">
+    <p class="section-body">Each ingredient is a chapter. We source from indigenous-owned producers wherever possible — Warndu, Indigiearth, Outback Pride — creating an economic loop that feeds the communities whose knowledge we're celebrating.</p>
+  </div>
+
+  <div class="ingredient-grid">
+    <div class="ingredient-card">
+      <span class="ingredient-icon">🍅</span>
+      <div class="ingredient-name">Bush Tomato</div>
+      <div class="ingredient-latin">Solanum centrale</div>
+      <p class="ingredient-desc">Intensely flavoured sun-dried fruit from arid central Australia. Our primary pizza sauce base — reduced with native thyme and a touch of finger lime. Caramel-raisin depth with a punch of tamarind.</p>
+      <div class="ingredient-country">Arrernte Country · Central Desert</div>
+    </div>
+    <div class="ingredient-card">
+      <span class="ingredient-icon">🌿</span>
+      <div class="ingredient-name">Warrigal Greens</div>
+      <div class="ingredient-latin">Tetragonia tetragonoides</div>
+      <p class="ingredient-desc">Australia's native spinach. Blanched to remove oxalates — a lesson in itself about traditional preparation knowledge — then wilted with garlic for our white pizza. Earthy, bright, coastal.</p>
+      <div class="ingredient-country">Coastal Country · South-East Australia</div>
+    </div>
+    <div class="ingredient-card">
+      <span class="ingredient-icon">🌰</span>
+      <div class="ingredient-name">Wattleseed</div>
+      <div class="ingredient-latin">Acacia victoriae</div>
+      <p class="ingredient-desc">Ground roasted wattleseed carries notes of coffee, chocolate and hazelnut. Used in our dough, dusted on rims, and crusted onto wood-fired marron. One of Australia's most complex flavour stories.</p>
+      <div class="ingredient-country">Wide distribution · Many Countries</div>
+    </div>
+    <div class="ingredient-card">
+      <span class="ingredient-icon">🍋</span>
+      <div class="ingredient-name">Lemon Myrtle</div>
+      <div class="ingredient-latin">Backhousia citriodora</div>
+      <p class="ingredient-desc">More lemon than lemon. Higher in citral than citrus fruit, lemon myrtle is the fragrant backbone of our bianca pizza and a finishing oil across the menu. Rainforest gold.</p>
+      <div class="ingredient-country">Bundjalung / Yaegl Country · Qld/NSW rainforest</div>
+    </div>
+    <div class="ingredient-card">
+      <span class="ingredient-icon">🫐</span>
+      <div class="ingredient-name">Davidson's Plum</div>
+      <div class="ingredient-latin">Davidsonia pruriens</div>
+      <p class="ingredient-desc">Deep purple, intensely tart rainforest fruit. Used as a sauce drizzle and fermented reduction. Dramatic on the plate — students gasp when they see the colour. The flavour follows through.</p>
+      <div class="ingredient-country">Gugu-Badhun Country · Far North Queensland</div>
+    </div>
+    <div class="ingredient-card">
+      <span class="ingredient-icon">🫚</span>
+      <div class="ingredient-name">Native Pepperberry</div>
+      <div class="ingredient-latin">Tasmannia lanceolata</div>
+      <p class="ingredient-desc">Wild berry with a slow-building, electric heat that builds differently to black pepper. Used as a finishing crack across proteins and our paperbark smoked trout. The spice that makes children's eyes go wide.</p>
+      <div class="ingredient-country">Palawa Country · Tasmania</div>
+    </div>
+    <div class="ingredient-card">
+      <span class="ingredient-icon">🌱</span>
+      <div class="ingredient-name">Saltbush</div>
+      <div class="ingredient-latin">Atriplex nummularia</div>
+      <p class="ingredient-desc">The seasoning plant of the outback. Salty, mineral, almost savoury on its own. Fried crisp as a topping — it becomes the closest thing Australia has to a native chip. Kids lose their minds for it.</p>
+      <div class="ingredient-country">Wiradjuri / Ngarrindjeri Country · Inland plains</div>
+    </div>
+    <div class="ingredient-card">
+      <span class="ingredient-icon">💚</span>
+      <div class="ingredient-name">Finger Lime</div>
+      <div class="ingredient-latin">Microcitrus australasica</div>
+      <p class="ingredient-desc">Australia's caviar. Tiny citrus pearls that burst on the tongue. A finishing touch on every pizza — the moment students cut a finger lime open for the first time is unforgettable. Pure theatre.</p>
+      <div class="ingredient-country">Bundjalung Country · Northern NSW rainforest</div>
+    </div>
+    <div class="ingredient-card">
+      <span class="ingredient-icon">🦀</span>
+      <div class="ingredient-name">Sea Parsley</div>
+      <div class="ingredient-latin">Apium prostratum</div>
+      <p class="ingredient-desc">Native coastal herb with a clean, celery-parsley flavour. Grows wild on NSW headlands and cliff edges. Used fresh as garnish and in our sea country white sauce — a reminder that the shore was always a pantry.</p>
+      <div class="ingredient-country">Many Coastal Countries · Australian coastline</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">The Menu</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <p class="section-eyebrow">The Six Pizzas</p>
+  <h2 class="section-title">Each pizza is a <em>lesson</em></h2>
+  <p class="section-body">Six pizzas. Six Countries. Six entry points into 60,000 years of food culture. Each is designed to provoke a specific conversation, carry a specific flavour memory, and connect to a specific curriculum outcome.</p>
+
+  <div class="pizza-grid">
+    <div class="pizza-card">
+      <div class="pizza-accent" style="background: #C4622D;"></div>
+      <div class="pizza-name">"Red Earth"</div>
+      <div class="pizza-tagline">Bush Tomato · Desert Country</div>
+      <p class="pizza-desc">Bush tomato and native thyme passata base. Aged goat's cheese. Davidson's plum drizzle. Crisp saltbush leaves. The flavour of the central desert on a wood-fired base — caramel, mineral, tart.</p>
+      <div class="pizza-teaches">
+        <div class="teaches-label">Teaches</div>
+        <div class="teaches-text">Arid land foraging · Desert food preservation · Arrernte and Anangu peoples · Seed grinding traditions</div>
+      </div>
+    </div>
+
+    <div class="pizza-card">
+      <div class="pizza-accent" style="background: #3D5C34;"></div>
+      <div class="pizza-name">"Bianca of the Bush"</div>
+      <div class="pizza-tagline">Warrigal Greens · Native Greens · White Base</div>
+      <p class="pizza-desc">No-sauce white base. Blanched warrigal greens, native spinach and seasonal bush greens with garlic. House ricotta. Lemon myrtle zest oil. Macadamia crumb. A pizza celebrating the full breadth of Australia's native greens — teaching the vital lesson of blanching as indigenous food knowledge. <em>Simplified for younger children: ricotta, warrigal greens, lemon oil — three ingredients, one big idea.</em></p>
+      <div class="pizza-teaches">
+        <div class="teaches-label">Teaches</div>
+        <div class="teaches-text">Plant toxin preparation · Coastal food systems · Bundjalung/Yaegl Country · Traditional cooking methods</div>
+      </div>
+    </div>
+
+    <div class="pizza-card">
+      <div class="pizza-accent" style="background: #6B4226;"></div>
+      <div class="pizza-name">"Wattleseed & Smoke"</div>
+      <div class="pizza-tagline">Paperbark Smoked Trout · Saltbush · Finger Lime · Geraldton Wax</div>
+      <p class="pizza-desc">Roasted garlic and bush tomato base. Paperbark smoked trout. Crisp saltbush. Finger lime pearls burst tableside. Finished with Geraldton wax flowers — the fragrant coastal bloom that brings a faint citrus-honey note and stops every child in their tracks the moment it lands on the pizza. <em>Simplified for younger children: smoked trout, saltbush, finger lime — ocean to table in three steps.</em></p>
+      <div class="pizza-teaches">
+        <div class="teaches-label">Teaches</div>
+        <div class="teaches-text">Paperbark smoking traditions · Coastal plant knowledge · Geraldton wax as bush flower · Finger lime biology</div>
+      </div>
+    </div>
+
+    <div class="pizza-card">
+      <div class="pizza-accent" style="background: #2E6B8A;"></div>
+      <div class="pizza-name">"Sea Country"</div>
+      <div class="pizza-tagline">Native Sea Parsley · Samphire · Native Seaweeds · Garlic Butter</div>
+      <p class="pizza-desc">Native sea parsley and samphire white base with garlic butter. Native seaweed crumble. Ocean pipis can be added when available — their brininess is the taste of tidal Australia. Finger lime finish. Every ingredient foraged from or inspired by the coastline — briny, mineral, living. <em>Simplified for younger children: garlic butter base, sea parsley, seaweed crumble — the sea on a pizza.</em></p>
+      <div class="pizza-teaches">
+        <div class="teaches-label">Teaches</div>
+        <div class="teaches-text">Tidal foraging · Coastal plant ecosystems · Pipi harvesting traditions · Seaweed as food culture · Marine Country custodianship</div>
+      </div>
+    </div>
+
+    <div class="pizza-card">
+      <div class="pizza-accent" style="background: #8B7D2A;"></div>
+      <div class="pizza-name">"The Rainforest"</div>
+      <div class="pizza-tagline">Native Thyme · Davidson's Plum · Poorman's Orange · Queensland Octopus</div>
+      <p class="pizza-desc">Native thyme and ricotta white base. Davidson's plum reduction. Poorman's orange zest — the wild citrus of the Australian rainforest, tart and aromatic. Wood-fired Queensland octopus from the octopus tree's coastal waters — tender, charred, extraordinary. The full complexity of the far north in every bite. <em>Simplified for younger children: ricotta, native thyme, Davidson's plum drizzle — three flavours, one rainforest.</em></p>
+      <div class="pizza-teaches">
+        <div class="teaches-label">Teaches</div>
+        <div class="teaches-text">Rainforest citrus ecology · Native thyme as flavour · Davidson's plum chemistry · Queensland coastal food systems · Octopus tree and its ecosystem</div>
+      </div>
+    </div>
+
+    <div class="pizza-card">
+      <div class="pizza-accent" style="background: #5A3E8A;"></div>
+      <div class="pizza-name">"First Fire"</div>
+      <div class="pizza-tagline">Capsicum · Ironbark Smoked Cheese · Pepperoni · Green Ant Honey</div>
+      <p class="pizza-desc">Charred bush tomato base with wood ash-finished crust edge. Roasted capsicum. Ironbark smoked cheese — slow-smoked over ironbark timber for a deep, resinous complexity. Pepperoni. The finish: green ant honey — a wild, citrus-bright drizzle made from native green tree ants, whose bodies carry an extraordinary lemon-lime intensity found nowhere else in nature. The most extraordinary ingredient on the menu. <em>Simplified for younger children: bush tomato base, smoked cheese, capsicum — the green ant honey is always optional but always unforgettable.</em></p>
+      <div class="pizza-teaches">
+        <div class="teaches-label">Teaches</div>
+        <div class="teaches-text">Cultural burning and ironbark traditions · Green ant biology and harvesting · Fire as ecological tool · Living food culture · Native insect ingredients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">The Programs</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs" style="background: var(--smoke);">
+  <p class="section-eyebrow">School Programs</p>
+  <h2 class="section-title">Three ways to bring<br><em>Country</em> into the classroom</h2>
+  <p class="section-body">Programs are curriculum-linked to NSW HSIE, Science, PDHPE, and Creative Arts outcomes. All sessions are co-delivered with an Aboriginal cultural educator or community consultant.</p>
+
+  <div class="tiers-row">
+    <div class="tier-card">
+      <div class="tier-label">Program A</div>
+      <div class="tier-name">The Taste</div>
+      <div class="tier-duration">90 minutes · Years 3–10 · Up to 30 students</div>
+      <ul class="tier-features">
+        <li>Live dough demonstration with student participation</li>
+        <li>Six ingredient stations — each labelled with Country maps and cultural context</li>
+        <li>Students build and eat their own pizza</li>
+        <li>Ingredient cards and Country map take-home pack</li>
+        <li>Q&amp;A with chef and cultural guide</li>
+        <li>Suitable for single class bookings</li>
+      </ul>
+      <div class="tier-price">$900 <span>per session</span></div>
+    </div>
+
+    <div class="tier-card featured">
+      <div class="tier-label">Program B — Most Popular</div>
+      <div class="tier-name">Country on a Plate</div>
+      <div class="tier-duration">3 hours · Years 4–10 · Up to 60 students</div>
+      <ul class="tier-features">
+        <li>Full structured lesson plan (pre-visit materials included)</li>
+        <li>Co-facilitated by Aboriginal educator / cultural consultant</li>
+        <li>Curriculum mapping to HSIE, Science, and PDHPE</li>
+        <li>Interactive Country mapping activity before cooking</li>
+        <li>Two pizzas per student made and eaten</li>
+        <li>"Country on a Plate" illustrated take-home booklet</li>
+        <li>Reflective discussion: food systems, sustainability, sovereignty</li>
+        <li>Teacher resource pack included</li>
+      </ul>
+      <div class="tier-price">$1,800 <span>per session (two classes)</span></div>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-label">Program C</div>
+      <div class="tier-name">Whole School Day</div>
+      <div class="tier-duration">Full day · All year groups · School-wide</div>
+      <ul class="tier-features">
+        <li>Rotating sessions across year groups throughout the day</li>
+        <li>Assembly keynote: "Australia's Oldest Cuisine"</li>
+        <li>Station-based learning hubs (cooking, mapping, storytelling)</li>
+        <li>Pop-up Country Crust stand at lunch — all students eat</li>
+        <li>Parent/community evening session available</li>
+        <li>Full media pack for school newsletter and social</li>
+        <li>Ideal for NAIDOC Week, Reconciliation Week, or cultural days</li>
+      </ul>
+      <div class="tier-price">$3,500 <span>full day rate</span></div>
+    </div>
+
+  <!-- ALL DAY LUNCH PACKAGE -->
+  <div style="margin-top:48px;border:1px solid rgba(196,98,45,0.3);background:rgba(196,98,45,0.04);padding:44px 40px;">
+    <p class="section-eyebrow" style="margin-bottom:12px;">All-Day Package Addition</p>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--bone);margin-bottom:16px;line-height:1.2;">The Full Country Table — <em style="font-style:italic;color:var(--gold);">Lunch</em></h3>
+    <p style="font-size:.9rem;color:var(--ash);line-height:1.75;max-width:680px;margin-bottom:28px;">For whole-school days and extended bookings, the pizza program is complemented by a full Country Crust lunch — two dishes that take the morning's learning and put it on a plate at a completely different scale. From pizza as introduction to Australian cuisine as a serious, sophisticated, world-class food culture.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+      <div style="background:var(--smoke);padding:32px 28px;">
+        <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);margin-bottom:10px;">Lunch Dish One</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;font-style:italic;color:var(--bone);margin-bottom:8px;">Paroo Kangaroo Tail Lasagne</div>
+        <p style="font-size:.88rem;color:var(--ash);line-height:1.7;margin-bottom:14px;">Slow-braised Paroo kangaroo tail — wild and free-range from the Paroo Channel, south-west Queensland — pulled and layered with bush tomato sugo, native thyme béchamel and handmade pasta. Kangaroo is the most sustainable red meat on the planet: zero land clearing, net carbon negative, higher protein than beef, lower fat than chicken. The tail, slow-cooked until the collagen surrenders, produces a depth that silences a room.</p>
+        <div style="font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);">Teaches · Sustainability · Native fauna · Carbon footprint · Protein science</div>
+      </div>
+      <div style="background:var(--smoke);padding:32px 28px;">
+        <div style="font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);margin-bottom:10px;">Lunch Dish Two</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;font-style:italic;color:var(--bone);margin-bottom:8px;">Wood Fired Marron with Native Ginger</div>
+        <p style="font-size:.88rem;color:var(--ash);line-height:1.7;margin-bottom:14px;">Australia's most prized freshwater crayfish — <em>Cherax tenuimanus</em>, Noongar Country, south-west WA — split, basted in native ginger butter and cooked directly over ironbark coals. Native ginger (<em>Alpinia caerulea</em>) grows along the rainforest floors of eastern Australia, its rhizomes carrying a clean aromatic warmth completely unlike Asian ginger. Two extraordinary indigenous ingredients, one fire, no fuss.</p>
+        <div style="font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);">Teaches · Freshwater ecology · Native spice · Noongar Country · Fire cooking</div>
+      </div>
+    </div>
+    <div style="margin-top:2px;padding:18px 24px;background:var(--earth);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <span style="font-size:.85rem;color:var(--ash);">All-day package (Program C) — morning pizza sessions + Country Table lunch · up to 120 students</span>
+      <span style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold);">$5,500 <span style="font-size:.75rem;color:var(--ash);font-family:'DM Sans',sans-serif;font-weight:400;">full day</span></span>
+    </div>
+  </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Revenue Model</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- REVENUE -->
+<section id="revenue">
+  <p class="section-eyebrow">Business Model</p>
+  <h2 class="section-title">Five revenue streams.<br><em>One mission.</em></h2>
+  <p class="section-body">Country Crust operates as a standalone education and events business — self-contained brand identity, its own ingredient philosophy, built for schools, councils, and corporate bookings. Grant funding offsets program delivery costs, making school sessions commercially viable at scale.</p>
+
+  <table class="revenue-table">
+    <thead>
+      <tr>
+        <th>Stream</th>
+        <th>Format</th>
+        <th>Rate</th>
+        <th>Volume Target (Yr 1)</th>
+        <th>Est. Annual Revenue</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>School Sessions</td>
+        <td>Programs A, B &amp; C</td>
+        <td>$900–$3,500/session</td>
+        <td>40 sessions</td>
+        <td class="highlight">$52,000</td>
+      </tr>
+      <tr>
+        <td>School Fetes &amp; P&amp;C Events</td>
+        <td>Pop-up Country Crust stall</td>
+        <td>$500 day rate + product</td>
+        <td>15 events</td>
+        <td class="highlight">$18,000</td>
+      </tr>
+      <tr>
+        <td>NAIDOC / Council Events</td>
+        <td>Public-facing ticketed stall</td>
+        <td>$1,500 avg per event</td>
+        <td>8 events</td>
+        <td class="highlight">$12,000</td>
+      </tr>
+      <tr>
+        <td>Corporate "Table &amp; Country"</td>
+        <td>Team lunch / workshop format</td>
+        <td>$95pp · 15-person min</td>
+        <td>20 bookings</td>
+        <td class="highlight">$28,500</td>
+      </tr>
+      <tr>
+        <td>Grant Funding</td>
+        <td>NSW State + Federal programs</td>
+        <td>Various</td>
+        <td>3–5 grants</td>
+        <td class="highlight">$40,000–$80,000</td>
+      </tr>
+      <tr style="background: rgba(196,98,45,0.06);">
+        <td colspan="4" style="color: var(--bone); font-weight: 600; padding-top: 20px;">Year 1 Total (Conservative)</td>
+        <td class="highlight" style="font-size: 1.1rem; padding-top: 20px;">$150,000+</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Grants</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- GRANTS -->
+<section id="grants" style="background: var(--smoke);">
+  <p class="section-eyebrow">Funding Landscape</p>
+  <h2 class="section-title">Grants that <em>fit</em> this program</h2>
+  <p class="section-body">Country Crust sits at the intersection of four grant categories: indigenous cultural education, food systems, school program funding, and reconciliation initiatives. This is rare — and powerful for applications.</p>
+
+  <div class="grants-intro" style="margin-top: 40px;">
+    <p style="font-size: 0.85rem; color: var(--ash); padding: 16px 20px; border-left: 2px solid var(--gold); background: rgba(212,168,83,0.05);">
+      <strong style="color: var(--gold);">Key grant-writing note:</strong> Funders increasingly prioritise initiatives that are co-designed with and partially led by First Nations people. Establishing your Aboriginal cultural co-facilitator partnership before applying is the single most important step.
+    </p>
+  </div>
+
+  <div class="grants-col" style="margin-top: 40px;">
+    <div class="grant-card">
+      <div class="grant-tier">NSW State · Aboriginal Affairs NSW</div>
+      <div class="grant-name">Community &amp; Place Grants Program</div>
+      <p class="grant-body">Funds Aboriginal-led programs that deliver cultural knowledge to young people. The AHMRC already uses this grant to deliver Aboriginal-led primary school health and wellbeing programs in NSW — Country Crust is a natural next step in this lineage. Apply with a co-facilitating Aboriginal organisation as lead.</p>
+      <div class="grant-meta">
+        <span class="grant-tag">Up to $50,000</span>
+        <span class="grant-tag">Ongoing intake</span>
+        <span class="grant-tag">nsw.gov.au</span>
+      </div>
+    </div>
+
+    <div class="grant-card">
+      <div class="grant-tier">NSW State · Create NSW / Mgnsw</div>
+      <div class="grant-name">Audience Development Fund 2026</div>
+      <p class="grant-body">Broadened in 2026 to include Aboriginal Cultural centres and programs. Funds educational public programs and seed funding to trial new models for community engagement — Country Crust as a touring school program is a strong fit. Close attention to "new model" framing in your application.</p>
+      <div class="grant-meta">
+        <span class="grant-tag">Up to $8,000</span>
+        <span class="grant-tag">Closes 30 Jun 2026</span>
+        <span class="grant-tag">mgnsw.org.au</span>
+      </div>
+    </div>
+
+    <div class="grant-card">
+      <div class="grant-tier">Federal · NIAA</div>
+      <div class="grant-name">Indigenous Advancement Strategy — Agency Collaborates</div>
+      <p class="grant-body">The NIAA's flagship flexible grant for programs that benefit Aboriginal and Torres Strait Islander communities. School-based cultural education, co-designed with a First Nations partner, is exactly the territory this fund covers. Requires a community benefit argument and ideally an Aboriginal-controlled co-applicant.</p>
+      <div class="grant-meta">
+        <span class="grant-tag">$50,000–$750,000</span>
+        <span class="grant-tag">Closes Dec 2026</span>
+        <span class="grant-tag">GrantConnect GO6554</span>
+      </div>
+    </div>
+
+    <div class="grant-card">
+      <div class="grant-tier">Federal · Dept of Education</div>
+      <div class="grant-name">Connected Beginnings Program</div>
+      <p class="grant-body">Supports integration of early childhood and community health programs. For younger-year Country Crust sessions (K–3), particularly in communities with high Aboriginal student populations, this is a viable avenue — especially if partnered with a school already in the program.</p>
+      <div class="grant-meta">
+        <span class="grant-tag">Ongoing</span>
+        <span class="grant-tag">GrantConnect GO6172</span>
+        <span class="grant-tag">education.gov.au</span>
+      </div>
+    </div>
+
+    <div class="grant-card">
+      <div class="grant-tier">Federal · ASTA / Inspiring Australia</div>
+      <div class="grant-name">National Science Week School Grants</div>
+      <p class="grant-body">Frame Country Crust as a plant science, traditional ecological knowledge, and food systems program. A bush foods pizza session fits neatly within STEM education — bush tomato cultivation, warrigal greens chemistry (oxalate reduction), and wattleseed processing are all legitimate science curriculum content.</p>
+      <div class="grant-meta">
+        <span class="grant-tag">Up to $5,000</span>
+        <span class="grant-tag">Annual intake</span>
+        <span class="grant-tag">inspiringaustralia.net.au</span>
+      </div>
+    </div>
+
+    <div class="grant-card">
+      <div class="grant-tier">Community · National Council of Churches</div>
+      <div class="grant-name">Aboriginal &amp; Torres Strait Islander Community Grants</div>
+      <p class="grant-body">Quick-turnaround grants up to $5,000 for programs fostering Aboriginal culture and helping the wider community understand Indigenous life. Closes August and October 2026. A good early-stage grant to fund your pilot session and produce the case study material that underpins every subsequent grant application.</p>
+      <div class="grant-meta">
+        <span class="grant-tag">Up to $5,000</span>
+        <span class="grant-tag">Aug &amp; Oct 2026</span>
+        <span class="grant-tag">ncca.org.au</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Partnership</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- PARTNERS -->
+<section id="partners">
+  <p class="section-eyebrow">The Partnership Model</p>
+  <h2 class="section-title">Who we build this <em>with</em></h2>
+  <p class="section-body">Country Crust is not a program about First Nations culture. It is a program built with First Nations culture. These are the partners we need at the table from day one.</p>
+
+  <div class="partners-grid">
+    <div class="partner-block">
+      <div class="partner-icon">🧑‍🏫</div>
+      <div class="partner-title">Aboriginal Cultural Educator</div>
+      <p class="partner-body">Co-facilitates every session. Speaks to Country, language, and story. Not a consultant — a co-creator. Shares program revenue and grant credit. Essential for all grant applications.</p>
+    </div>
+    <div class="partner-block">
+      <div class="partner-icon">🌱</div>
+      <div class="partner-title">Indigenous Produce Suppliers</div>
+      <p class="partner-body">Warndu, Indigiearth, Outback Pride, and Kakadu Plum Co. Preferred suppliers for all ingredients. Their story becomes part of the lesson — and their supply chain becomes part of the economic impact story in grant applications.</p>
+    </div>
+    <div class="partner-block">
+      <div class="partner-icon">🏫</div>
+      <div class="partner-title">School Partnership Network</div>
+      <p class="partner-body">Inner West and Eastern Suburbs schools first — Sydney's most culturally diverse communities. NAIDOC Week and Reconciliation Week as anchor booking windows. Target schools with strong HSIE or sustainability programs.</p>
+    </div>
+    <div class="partner-block">
+      <div class="partner-icon">📰</div>
+      <div class="partner-title">Media &amp; Amplification</div>
+      <p class="partner-body">Broadsheet Sydney, Time Out, ABC Food, SBS Food. A Michelin-starred chef teaching bush foods in a school is a story that writes itself. One media placement fuels twenty school enquiries.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Roadmap</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ROADMAP -->
+<section id="roadmap" style="background: var(--smoke);">
+  <p class="section-eyebrow">Getting There</p>
+  <h2 class="section-title">From pilot to <em>program</em></h2>
+  <p class="section-body">Four phases. Twelve months to a self-sustaining operation with a grant pipeline, a school network, and a media profile.</p>
+
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Phase 1 · Months 1–2</div>
+      <div class="roadmap-title">Find Your Cultural Co-Creator</div>
+      <p class="roadmap-body">Identify and approach an Aboriginal educator or community cultural consultant as a co-designer and co-facilitator. This is the most important step — it changes what the program is, who it serves, and what grants it can access. Network via AECG (Aboriginal Education Consultative Group NSW), local land councils, or Reconciliation NSW.</p>
+      <div class="roadmap-actions">
+        <span class="action-chip">Contact AECG NSW</span>
+        <span class="action-chip">Approach local land council</span>
+        <span class="action-chip">Draft co-facilitator agreement</span>
+        <span class="action-chip">Define revenue split</span>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Phase 2 · Months 2–3</div>
+      <div class="roadmap-title">Pilot Session — Free, Documented, Unforgettable</div>
+      <p class="roadmap-body">Run one free session at a local Inner West school. Document everything — video, photos, student quotes, teacher feedback. This becomes your case study, your grant appendix, your media pitch, and your social content in one 90-minute session. Approach a school with an existing indigenous education focus or strong HSIE program.</p>
+      <div class="roadmap-actions">
+        <span class="action-chip">Secure pilot school</span>
+        <span class="action-chip">Film the session</span>
+        <span class="action-chip">Collect teacher testimonials</span>
+        <span class="action-chip">Build case study document</span>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Phase 3 · Months 3–5</div>
+      <div class="roadmap-title">Apply for Seed Grants</div>
+      <p class="roadmap-body">Use the pilot case study to apply for NCCA Community Grant ($5K, closes August 2026) and Audience Development Fund ($8K, closes June 2026) immediately. These two grants together fund approximately 10 school sessions and build your grant track record for larger federal applications. Register on GrantConnect and set alerts for Indigenous Education and Cultural Programs categories.</p>
+      <div class="roadmap-actions">
+        <span class="action-chip">Register on GrantConnect</span>
+        <span class="action-chip">Submit NCCA application</span>
+        <span class="action-chip">Submit Audience Dev Fund</span>
+        <span class="action-chip">Begin NIAA IAS application</span>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Phase 4 · Months 5–12</div>
+      <div class="roadmap-title">Scale, Media, and NAIDOC</div>
+      <p class="roadmap-body">NAIDOC Week (July) is your launch window. Target 5–8 school bookings for NAIDOC Week, pitch to Broadsheet and ABC Food as the editorial hook, and run a public Country Crust pop-up event to generate community profile. By Term 4 you should have 20+ school sessions completed, two grants awarded, and a forward booking pipeline into 2027.</p>
+      <div class="roadmap-actions">
+        <span class="action-chip">NAIDOC Week booking push</span>
+        <span class="action-chip">Broadsheet Sydney pitch</span>
+        <span class="action-chip">ABC Food / SBS outreach</span>
+        <span class="action-chip">Public pop-up event</span>
+        <span class="action-chip">Year 2 curriculum package</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" id="contact">
+  <p class="closing-quote">
+    "When a child holds a finger lime for the first time and watches it burst — <em>that is the moment</em> Australia's oldest cuisine becomes real to them. That memory doesn't fade. And neither does what they learned alongside it."
+  </p>
+  <p class="closing-attr">— Country Crust · A Bush Foods Education Initiative · Sydney, Australia</p>
+
+  <div class="contact-row">
+    <div class="contact-block">
+      <div class="contact-label">Program Enquiries</div>
+      <div class="contact-value">@countrycrust.pizza</div>
+    </div>
+    <div class="contact-block">
+      <div class="contact-label">School Bookings</div>
+      <div class="contact-value">Term bookings · NAIDOC Week priority</div>
+    </div>
+    <div class="contact-block">
+      <div class="contact-label">Grant Partnerships</div>
+      <div class="contact-value">Co-applicant enquiries welcome</div>
+    </div>
+    <div class="contact-block">
+      <div class="contact-label">Cultural Co-facilitation</div>
+      <div class="contact-value">Seeking Aboriginal educator partner</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Country Crust</span>
+  <span>A Bush Foods Education Initiative · Sydney, Australia</span>
+  <span>@countrycrust.pizza · @distortionaustralia</span>
+</footer>
+
+</body>
+</html>
